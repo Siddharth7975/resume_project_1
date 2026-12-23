@@ -14,6 +14,8 @@ from fastapi import FastAPI
 
 from app.core.logging_config import setup_logging
 
+from app.api.routes.resume import router as resume_router
+
 
 setup_logging()
 
@@ -70,3 +72,10 @@ def database_health(db: Session = Depends(get_db)):
             status_code=503,
             detail="Database connection unavailable"
         )
+
+
+app.include_router(
+    resume_router,
+    prefix="/api/resume",
+    tags=["Resume Intelligence"]
+)

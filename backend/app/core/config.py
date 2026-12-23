@@ -12,6 +12,7 @@ class Settings(BaseSettings):
     app_name: str = "AI Career Intelligence"
     app_env: str = "development"
     debug: bool = True
+    gemini_model : str = "gemini 3.5 flash-lite"
 
     database_url: str = ""
 
